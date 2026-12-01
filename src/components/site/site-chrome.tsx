@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { REGISTERED_OFFICE } from "@/lib/company";
 
 const NAV = [
   { href: "/services/product-inspections", label: "Product inspections" },
@@ -104,8 +105,9 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500 sm:px-6">
-          © {year} Been Compliance. All rights reserved.
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:justify-between sm:gap-6 sm:px-6">
+          <span>© {year} Been Compliance. All rights reserved.</span>
+          <span>Registered office: {REGISTERED_OFFICE}</span>
         </div>
       </div>
     </footer>

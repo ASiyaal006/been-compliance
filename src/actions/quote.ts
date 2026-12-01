@@ -4,6 +4,7 @@ import { z } from "zod";
 import { sendEmail } from "@/lib/email/send-email";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { QUOTE_SERVICES } from "@/lib/marketing";
+import { REGISTERED_OFFICE } from "@/lib/company";
 
 export type QuoteState = { status: "idle" } | { status: "sent" } | { status: "error"; message: string };
 
@@ -114,12 +115,13 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     to: [q.email],
     replyTo: to[0],
     subject: "We've received your quote request",
-    text: `Hi ${q.name},\n\nThanks for getting in touch with Been Compliance. We've received your request for: ${serviceLabel}.\n\nWe'll come back to you with a fixed price, usually within one working day. If you have anything to add, such as photos, specifications or an equipment list, just reply to this email.\n\nBeen Compliance`,
+    text: `Hi ${q.name},\n\nThanks for getting in touch with Been Compliance. We've received your request for: ${serviceLabel}.\n\nWe'll come back to you with a fixed price, usually within one working day. If you have anything to add, such as photos, specifications or an equipment list, just reply to this email.\n\nBeen Compliance\nRegistered office: ${REGISTERED_OFFICE}`,
     html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.5;color:#0f172a">
 <p>Hi ${escapeHtml(q.name)},</p>
 <p>Thanks for getting in touch with Been Compliance. We've received your request for: <strong>${escapeHtml(serviceLabel)}</strong>.</p>
 <p>We'll come back to you with a fixed price, usually within one working day. If you have anything to add, such as photos, specifications or an equipment list, just reply to this email.</p>
-<p>Been Compliance</p></div>`,
+<p>Been Compliance</p>
+<p style="font-size:12px;color:#64748b">Registered office: ${REGISTERED_OFFICE}</p></div>`,
   });
   if (!ack.ok) console.error("[quote] acknowledgement failed", ack.error);
 

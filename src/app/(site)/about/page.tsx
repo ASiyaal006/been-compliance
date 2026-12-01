@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckItem, CtaBand, Eyebrow } from "@/components/site/site-chrome";
+import { REGISTERED_OFFICE } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -79,6 +80,7 @@ export default function AboutPage() {
               bodies, and we are building our quality system to meet it. We do not yet hold UKAS accreditation, and we will
               say so plainly until we do.
             </p>
+            <p className="text-[15px] text-slate-500">Registered office: {REGISTERED_OFFICE}.</p>
           </div>
         </div>
       </section>

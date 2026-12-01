@@ -1,4 +1,5 @@
 import { getExpiryStatus } from "@/lib/expiry";
+import { REGISTERED_OFFICE } from "@/lib/company";
 import { INSPECTION_TYPE_CONFIG, primaryInspectionTypeFor } from "@/lib/types/inspection-types";
 
 /** Reminder stages, in the order they are reached as the due date gets closer. */
@@ -128,6 +129,7 @@ function wrapHtml(intro: string, table: string, outro: string): string {
 ${intro}
 ${table}
 ${outro}
+<p style="margin:20px 0 0;font-size:12px;color:#64748b">Been Compliance · Registered office: ${REGISTERED_OFFICE}</p>
 </div></body></html>`;
 }
 
@@ -154,7 +156,7 @@ export function buildCustomerEmail(clientName: string, assets: ReminderAsset[], 
     htmlTable(rows, false),
     `<p style="font-size:14px;line-height:1.5;margin-top:16px">${escapeHtml(close)}</p>`,
   );
-  const text = `${subject}\n\n${lead}\n\n${textList(rows, false)}\n\n${close}\n\nBeen Compliance`;
+  const text = `${subject}\n\n${lead}\n\n${textList(rows, false)}\n\n${close}\n\nBeen Compliance\nRegistered office: ${REGISTERED_OFFICE}`;
   return { subject, html, text };
 }
 
