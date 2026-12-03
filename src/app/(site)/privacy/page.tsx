@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { REGISTERED_OFFICE_LINES } from "@/lib/company";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE_LINES } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -25,6 +25,17 @@ export default function PrivacyPage() {
               {i < REGISTERED_OFFICE_LINES.length - 1 ? <br /> : null}
             </span>
           ))}
+        </p>
+        <p>
+          Email:{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-navy hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          <br />
+          Phone:{" "}
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="font-medium text-navy hover:underline">
+            {CONTACT_PHONE}
+          </a>
         </p>
         <h2 className="pt-4 text-xl font-semibold text-navy">What we collect</h2>
         <p>
@@ -54,7 +65,11 @@ export default function PrivacyPage() {
         <h2 className="pt-4 text-xl font-semibold text-navy">Your rights</h2>
         <p>
           You can ask to see, correct or delete the personal information we hold about you, or object to how we use
-          it, by replying to any email from us or writing to our registered office above. If you are unhappy with how we have handled your information, you can
+          it, by emailing{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-navy hover:underline">
+            {CONTACT_EMAIL}
+          </a>{" "}
+          or writing to our registered office above. If you are unhappy with how we have handled your information, you can
           complain to the Information Commissioner&rsquo;s Office at ico.org.uk.
         </p>
       </div>

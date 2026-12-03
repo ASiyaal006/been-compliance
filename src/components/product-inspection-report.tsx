@@ -4,7 +4,7 @@ import { PrintReportButton } from "@/components/print-report-button";
 import { assessAql } from "@/lib/aql";
 import type { ProductOrderDetail } from "@/lib/data/product-inspection-queries";
 import { formatLocation, mapsUrl } from "@/lib/inspection-location";
-import { REGISTERED_OFFICE } from "@/lib/company";
+import { CONTACT_LINE, REGISTERED_OFFICE } from "@/lib/company";
 import {
   INSPECTION_STAGE_LABELS,
   checklistItemKey,
@@ -417,7 +417,7 @@ export function ProductInspectionReport({
             <p className="text-[9px] leading-relaxed text-slate-500">
               This report covers only the goods sampled at the factory on the date shown, inspected by random sampling under
               ISO 2859-1. It does not release the supplier from its contractual obligations. Report {reportNo}. Been
-              Compliance, registered office: {REGISTERED_OFFICE}.
+              Compliance, registered office: {REGISTERED_OFFICE}. Contact: {CONTACT_LINE}.
             </p>
           </div>
         </article>

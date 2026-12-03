@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { REGISTERED_OFFICE } from "@/lib/company";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } from "@/lib/company";
 
 const NAV = [
   { href: "/services/product-inspections", label: "Product inspections" },
@@ -74,7 +74,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-navy text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
         <div className="md:col-span-2">
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -101,6 +101,13 @@ export function SiteFooter() {
             <li><Link href="/quote" className="hover:text-white">Request a quote</Link></li>
             <li><Link href="/login" className="hover:text-white">Client login</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy notice</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">Contact</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-white">{CONTACT_EMAIL}</a></li>
+            <li><a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:text-white">{CONTACT_PHONE}</a></li>
           </ul>
         </div>
       </div>
