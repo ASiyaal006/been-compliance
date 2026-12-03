@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeAssetIdParam } from "@/lib/assets";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/company";
 import { fetchPublicAssetProfile } from "@/lib/data/public-asset-queries";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -127,8 +128,12 @@ export default async function PublicAssetPage({ params }: Props) {
         <p className="mt-6 text-center text-[11px] leading-relaxed text-slate-muted">
           This page is for on-site verification only. It does not replace the full statutory inspection file.
           For queries contact{" "}
-          <a href="https://beencompliance.com" className="font-semibold text-navy underline-offset-2 hover:underline">
-            beencompliance.com
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-navy underline-offset-2 hover:underline">
+            {CONTACT_EMAIL}
+          </a>{" "}
+          or call{" "}
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="font-semibold text-navy underline-offset-2 hover:underline">
+            {CONTACT_PHONE}
           </a>
           .
         </p>

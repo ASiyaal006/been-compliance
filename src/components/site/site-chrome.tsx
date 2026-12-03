@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } from "@/lib/company";
 
 const NAV = [
   { href: "/services/product-inspections", label: "Product inspections" },
@@ -73,7 +74,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-navy text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
         <div className="md:col-span-2">
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -102,10 +103,18 @@ export function SiteFooter() {
             <li><Link href="/privacy" className="hover:text-white">Privacy notice</Link></li>
           </ul>
         </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">Contact</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-white">{CONTACT_EMAIL}</a></li>
+            <li><a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:text-white">{CONTACT_PHONE}</a></li>
+          </ul>
+        </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500 sm:px-6">
-          © {year} Been Compliance. All rights reserved.
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:justify-between sm:gap-6 sm:px-6">
+          <span>© {year} Been Compliance. All rights reserved.</span>
+          <span>Registered office: {REGISTERED_OFFICE}</span>
         </div>
       </div>
     </footer>

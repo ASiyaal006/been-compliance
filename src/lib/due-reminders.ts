@@ -1,4 +1,5 @@
 import { getExpiryStatus } from "@/lib/expiry";
+import { CONTACT_EMAIL, CONTACT_LINE, CONTACT_PHONE, REGISTERED_OFFICE } from "@/lib/company";
 import { INSPECTION_TYPE_CONFIG, primaryInspectionTypeFor } from "@/lib/types/inspection-types";
 
 /** Reminder stages, in the order they are reached as the due date gets closer. */
@@ -128,6 +129,7 @@ function wrapHtml(intro: string, table: string, outro: string): string {
 ${intro}
 ${table}
 ${outro}
+<p style="margin:20px 0 0;font-size:12px;color:#64748b">Been Compliance · ${CONTACT_LINE}<br>Registered office: ${REGISTERED_OFFICE}</p>
 </div></body></html>`;
 }
 
@@ -148,13 +150,13 @@ export function buildCustomerEmail(clientName: string, assets: ReminderAsset[], 
       : overdue
         ? "Some of the statutory inspections below are overdue and the rest are due soon. Overdue equipment should not be used until it has been inspected."
         : "The statutory inspections below are coming up soon.";
-  const close = "Please contact Been Compliance to arrange a visit.";
+  const close = `Please contact Been Compliance to arrange a visit: email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
   const html = wrapHtml(
     `<h1 style="margin:0 0 12px;font-size:20px;color:#002147">${escapeHtml(subject)}</h1><p style="font-size:14px;line-height:1.5">${escapeHtml(lead)}</p>`,
     htmlTable(rows, false),
     `<p style="font-size:14px;line-height:1.5;margin-top:16px">${escapeHtml(close)}</p>`,
   );
-  const text = `${subject}\n\n${lead}\n\n${textList(rows, false)}\n\n${close}\n\nBeen Compliance`;
+  const text = `${subject}\n\n${lead}\n\n${textList(rows, false)}\n\n${close}\n\nBeen Compliance\n${CONTACT_LINE}\nRegistered office: ${REGISTERED_OFFICE}`;
   return { subject, html, text };
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckItem, Eyebrow } from "@/components/site/site-chrome";
 import { QuoteForm } from "@/components/site/quote-form";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Get a quote",
@@ -27,6 +28,28 @@ export default async function QuotePage({ searchParams }: Props) {
             <CheckItem>Founding client discounts for our first 20 clients</CheckItem>
             <CheckItem>Overdue LOLER examinations prioritised</CheckItem>
           </ul>
+          <div className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+            <p className="text-sm font-semibold text-navy">Prefer to talk?</p>
+            <p className="mt-1 text-[15px] text-slate-600">Call or email us and we&rsquo;ll help straight away.</p>
+            <dl className="mt-4 space-y-2 text-[15px]">
+              <div className="flex gap-3">
+                <dt className="w-14 shrink-0 text-slate-500">Phone</dt>
+                <dd>
+                  <a href={`tel:${CONTACT_PHONE_TEL}`} className="font-semibold text-navy hover:underline">
+                    {CONTACT_PHONE}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-14 shrink-0 text-slate-500">Email</dt>
+                <dd className="min-w-0 break-all">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-navy hover:underline">
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
         <div className="relative rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-10">
           <QuoteForm initialService={service} />

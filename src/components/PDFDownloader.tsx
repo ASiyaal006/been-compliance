@@ -8,6 +8,7 @@ import {
   certificateDownloadFilename,
 } from "@/lib/types/certificate";
 import { INSPECTION_TYPE_CONFIG } from "@/lib/types/inspection-types";
+import { CONTACT_LINE, REGISTERED_OFFICE } from "@/lib/company";
 
 const navy = "#002147";
 const slate = "#475569";
@@ -262,7 +263,7 @@ function CertificateTemplate({ data }: { data: CertificatePdfData }) {
         </View>
 
         <Text style={styles.footer} fixed>
-          {`This report is issued in connection with a statutory ${thoroughExam ? "thorough examination" : config.label}. It must be read alongside the full inspection file held by Been Compliance. beencompliance.com`}
+          {`This report is issued in connection with a statutory ${thoroughExam ? "thorough examination" : config.label}. It must be read alongside the full inspection file held by Been Compliance. beencompliance.com · ${CONTACT_LINE} · Registered office: ${REGISTERED_OFFICE}`}
         </Text>
       </Page>
     </Document>
