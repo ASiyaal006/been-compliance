@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { GoogleTag } from "@/components/site/google-tag";
 import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import { getMarketingOrigin } from "@/lib/marketing";
 
@@ -21,6 +22,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <GoogleTag />
     </div>
   );
 }
