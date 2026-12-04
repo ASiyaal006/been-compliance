@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitQuote, type QuoteState } from "@/actions/quote";
+import { trackQuoteConversion } from "@/lib/google-ads";
 import { PRODUCT_SERVICES, QUOTE_SERVICES, type QuoteService } from "@/lib/marketing";
 
 const input =
@@ -14,6 +15,11 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
   const [state, action, pending] = useActionState<QuoteState, FormData>(submitQuote, { status: "idle" });
   const [startedAt] = useState(() => Date.now());
   const isProduct = PRODUCT_SERVICES.includes(service);
+
+  // Count a Google Ads conversion once the quote request has gone through.
+  useEffect(() => {
+    if (state.status === "sent") trackQuoteConversion();
+  }, [state]);
 
   if (state.status === "sent") {
     return (
