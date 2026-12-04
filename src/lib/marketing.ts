@@ -1,10 +1,13 @@
 /**
  * Public website address used for search engines and social previews.
- * Set NEXT_PUBLIC_MARKETING_URL (e.g. https://www.beencompliance.com) once the domain points at Vercel.
+ * Production uses www.beencompliance.com; NEXT_PUBLIC_MARKETING_URL overrides it.
  */
+export const PRODUCTION_ORIGIN = "https://www.beencompliance.com";
+
 export function getMarketingOrigin(): string {
   const explicit = process.env.NEXT_PUBLIC_MARKETING_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, "");
+  if (process.env.VERCEL_ENV === "production") return PRODUCTION_ORIGIN;
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercel) return `https://${vercel.replace(/\/$/, "")}`;
   return "http://localhost:3000";
