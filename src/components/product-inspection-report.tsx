@@ -179,7 +179,8 @@ export function ProductInspectionReport({
           <div className="flex items-center justify-between gap-6 bg-[#002147] px-8 py-6 text-white">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/25">
-                <span className="text-lg font-bold">B</span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo, prints reliably */}
+                <img src="/brand/icon-reversed.svg" alt="" width={32} height={32} className="size-8" />
               </div>
               <div>
                 <p className="text-lg font-semibold tracking-tight">Been Compliance</p>

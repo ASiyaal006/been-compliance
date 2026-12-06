@@ -10,17 +10,15 @@ const NAV = [
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Been Compliance home">
-      <span
-        className={`flex size-9 items-center justify-center rounded-lg text-base font-bold ${
-          light ? "bg-white text-navy" : "bg-navy text-white"
-        }`}
-      >
-        B
-      </span>
-      <span className={`text-[17px] font-semibold tracking-tight ${light ? "text-white" : "text-navy"}`}>
-        Been Compliance
-      </span>
+    <Link href="/" className="flex items-center" aria-label="Been Compliance home">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo */}
+      <img
+        src={light ? "/brand/logo-reversed.svg" : "/brand/logo.svg"}
+        alt="Been Compliance"
+        width={176}
+        height={40}
+        className="h-10 w-auto"
+      />
     </Link>
   );
 }
