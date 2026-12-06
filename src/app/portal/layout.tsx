@@ -20,8 +20,9 @@ export default async function PortalLayout({ children }: { children: ReactNode }
       <div className="bg-navy text-white print:hidden">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:px-8">
           <Link href={PORTAL_HOME} className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-sm font-bold ring-1 ring-white/15">
-              B
+            <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo */}
+              <img src="/brand/icon-reversed.svg" alt="" width={24} height={24} className="size-6" />
             </span>
             <span className="text-sm font-semibold tracking-tight">Been Compliance</span>
           </Link>
