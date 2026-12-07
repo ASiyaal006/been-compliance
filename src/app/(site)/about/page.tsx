@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CheckItem, CtaBand, Eyebrow } from "@/components/site/site-chrome";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } from "@/lib/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us",
   description:
-    "Been Compliance is a UK inspection company for product quality and lifting equipment safety, built around clear reports and software that keeps clients compliant.",
-};
+    "Been Compliance is a UK-wide inspection company for lifting equipment, work equipment and product quality, built around clear reports and software that keeps clients compliant.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -18,7 +20,7 @@ export default function AboutPage() {
             Inspection that&rsquo;s easy to buy and easy to understand
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            Been Compliance is a UK inspection company. We help small and growing businesses prove that what they sell
+            Been Compliance is a UK inspection company working across the whole country. We help small and growing businesses prove that what they sell
             is right and what they use is safe, without the paperwork headaches that usually come with it.
           </p>
         </div>

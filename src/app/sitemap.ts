@@ -1,9 +1,22 @@
 import type { MetadataRoute } from "next";
 import { getMarketingOrigin } from "@/lib/marketing";
+import { SITEMAP_PATHS } from "@/lib/seo";
+
+// Consumer product inspections are the main business, so their pages get the highest priority.
+const PRODUCT_PATHS: string[] = ["/services/product-inspections", "/services/pre-shipment-inspection"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getMarketingOrigin();
-  return ["", "/services/product-inspections", "/services/loler-puwer", "/about", "/quote", "/privacy"].map(
-    (path) => ({ url: `${origin}${path}`, changeFrequency: "monthly", priority: path === "" ? 1 : 0.7 }),
-  );
+  return SITEMAP_PATHS.map((path) => ({
+    url: `${origin}${path || "/"}`,
+    changeFrequency: "monthly",
+    priority:
+      path === ""
+        ? 1
+        : PRODUCT_PATHS.includes(path)
+          ? 0.9
+          : path.startsWith("/services")
+            ? 0.7
+            : 0.5,
+  }));
 }
