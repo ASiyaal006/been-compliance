@@ -7,9 +7,9 @@ import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/
 const PATH = "/services/product-inspections";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product Inspections for UK Importers",
+  title: "Consumer Product Inspections for UK Importers",
   description:
-    "Pre-shipment, during-production and container loading inspections at your supplier's factory, plus UK arrival checks. ISO 2859-1 AQL sampling and a photo report within 24 hours.",
+    "Consumer product inspection services for UK importers and online sellers: pre-shipment, during-production and container loading inspections at the factory, plus UK arrival checks. AQL sampling, photo report in 24 hours.",
   path: PATH,
 });
 
@@ -77,8 +77,8 @@ export default function ProductInspectionsPage() {
       <JsonLd
         data={[
           serviceJsonLd({
-            name: "Product inspections",
-            serviceType: "Third-party product quality inspection",
+            name: "Consumer product inspections",
+            serviceType: "Third-party consumer product inspection",
             description:
               "Pre-production, during-production, pre-shipment, container loading and UK arrival inspections of consumer products for UK importers and online sellers.",
             path: PATH,
@@ -92,7 +92,7 @@ export default function ProductInspectionsPage() {
           <div>
             <Eyebrow>Consumer product inspections</Eyebrow>
             <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-navy sm:text-5xl">
-              Check your goods at the factory, before you pay the balance
+              Consumer product inspections at the factory, before you pay the balance
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
               For UK importers, brands and Amazon, eBay and Shopify sellers sourcing from overseas. Our inspectors visit
