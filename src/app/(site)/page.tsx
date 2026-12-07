@@ -6,19 +6,19 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "LOLER, PUWER and PAT Inspections UK",
+    title: "Consumer Product Inspections for UK Importers",
     description:
-      "Independent UK inspection company. LOLER thorough examinations, PUWER inspections, PAT and load testing anywhere in the UK, plus pre-shipment product inspections for importers. Fixed prices, same-day reports.",
+      "Consumer product inspection company for UK importers and Amazon and Shopify sellers: pre-shipment, during-production and container loading inspections at the factory. AQL sampling, photo report in 24 hours. Plus LOLER and PUWER.",
     path: "",
   }),
   // The home page shows this title as-is, without the "| Been Compliance" suffix added to other pages.
-  title: { absolute: "LOLER, PUWER and PAT Inspections UK | Been Compliance" },
+  title: { absolute: "Consumer Product Inspections for UK Importers | Been Compliance" },
 };
 
 const FAQS = [
     {
       q: "Which areas do you cover?",
-      a: "The whole UK. We carry out LOLER, PUWER and PAT inspections on site anywhere in the UK, and arrange product inspections at factories overseas and at UK warehouses.",
+      a: "We arrange product inspections at supplier factories in China, India, Vietnam, Turkey and other sourcing countries, and at warehouses anywhere in the UK. Our LOLER, PUWER and PAT inspections also cover the whole UK.",
     },
     {
       q: "Are you UKAS accredited?",
@@ -55,17 +55,18 @@ export default function HomePage() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Eyebrow light>Independent inspection, covering the whole UK</Eyebrow>
+            <Eyebrow light>Consumer product inspections for UK importers</Eyebrow>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
-              Know it&rsquo;s right before it ships. Know it&rsquo;s safe before you lift.
+              Check your products at the factory, before they ship to the UK
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              We carry out LOLER thorough examinations, PUWER inspections and PAT testing on site anywhere in the UK,
-              and check consumer products at the factory for UK importers and online sellers.
+              Independent consumer product inspections for importers, Amazon and Shopify sellers. We check your goods
+              against your spec at the supplier&rsquo;s factory, using AQL sampling, and send a photo report within 24
+              hours, before you pay the balance.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <CtaButton href="/quote" variant="accent">
-                Get a quote
+              <CtaButton href="/quote?service=pre-shipment" variant="accent">
+                Book a product inspection
               </CtaButton>
               <CtaButton href="#services" variant="ghostLight">
                 See our services
@@ -74,8 +75,8 @@ export default function HomePage() {
             <ul className="mt-10 grid gap-3 text-sm text-slate-300 sm:grid-cols-2">
               <CheckItem light>Photo report within 24 hours</CheckItem>
               <CheckItem light>ISO 2859-1 (AQL) sampling</CheckItem>
-              <CheckItem light>Online portal for every certificate</CheckItem>
-              <CheckItem light>Reminders before anything falls due</CheckItem>
+              <CheckItem light>China, India, Vietnam and more</CheckItem>
+              <CheckItem light>Every report kept in your online portal</CheckItem>
             </ul>
           </div>
           <HeroReportCard />

@@ -9,11 +9,11 @@ import { OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(getMarketingOrigin()),
   title: {
-    default: "LOLER, PUWER and PAT Inspections UK | Been Compliance",
+    default: "Consumer Product Inspections for UK Importers | Been Compliance",
     template: "%s | Been Compliance",
   },
   description:
-    "LOLER thorough examinations, PUWER inspections, PAT and load testing anywhere in the UK, plus pre-shipment product inspections for UK importers. Same-day reports and online certificates.",
+    "Consumer product inspections for UK importers and online sellers: pre-shipment, during-production and container loading checks at the factory, with AQL sampling and a photo report in 24 hours. Plus LOLER, PUWER and PAT testing across the UK.",
   robots: { index: true, follow: true },
   openGraph: { siteName: "Been Compliance", type: "website", locale: "en_GB", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },

@@ -4,8 +4,8 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } fr
 
 const NAV = [
   { href: "/services/product-inspections", label: "Product inspections" },
+  { href: "/services/pre-shipment-inspection", label: "Pre-shipment inspection" },
   { href: "/services/loler-puwer", label: "LOLER & PUWER" },
-  { href: "/services/pat-testing", label: "PAT testing" },
   { href: "/about", label: "About" },
 ];
 
@@ -79,8 +79,8 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-            Independent inspections across the whole UK, for the equipment businesses lift and work with and the goods
-            they import. Clear reports, fast, and every certificate kept online.
+            Independent consumer product inspections for UK importers and online sellers, plus LOLER, PUWER and PAT
+            inspections across the UK. Clear reports, fast, and every certificate kept online.
           </p>
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-500">
             We are working towards UKAS accreditation to ISO/IEC 17020. We do not currently hold UKAS accreditation.

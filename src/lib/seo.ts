@@ -12,11 +12,11 @@ export const OG_IMAGE = { url: "/brand/og-image.png", width: 1200, height: 630, 
 /** Public pages listed in sitemap.xml. Add a page here when you add one under src/app/(site). */
 export const SITEMAP_PATHS = [
   "",
+  "/services/product-inspections",
+  "/services/pre-shipment-inspection",
   "/services/loler-puwer",
   "/services/puwer-inspection",
   "/services/pat-testing",
-  "/services/product-inspections",
-  "/services/pre-shipment-inspection",
   "/about",
   "/quote",
   "/privacy",
@@ -57,7 +57,7 @@ export function organizationJsonLd() {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_TEL,
     description:
-      "Independent UK inspection company: LOLER thorough examinations, PUWER inspections, PAT testing and load testing, plus pre-shipment and factory product inspections for UK importers.",
+      "Independent consumer product inspection company for UK importers and online sellers: pre-shipment, during-production, container loading and UK arrival inspections. Also LOLER thorough examinations, PUWER inspections, PAT and load testing across the UK.",
     address: {
       "@type": "PostalAddress",
       streetAddress: `${REGISTERED_OFFICE_LINES[0]}, ${REGISTERED_OFFICE_LINES[1]}`,
@@ -73,12 +73,14 @@ export function organizationJsonLd() {
       closes: "18:00",
     },
     knowsAbout: [
+      "Consumer product inspection",
+      "Pre-shipment inspection",
+      "During-production inspection",
+      "Container loading inspection",
+      "AQL inspection",
       "LOLER thorough examination",
       "PUWER inspection",
       "PAT testing",
-      "Load testing",
-      "Pre-shipment inspection",
-      "AQL inspection",
     ],
   };
 }
