@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description:
     "Testing, Inspection, Certification & Compliance platform for TICC professionals.",
   applicationName: "Been Compliance",
+  // The app (login, dashboard, portal) stays out of search results; the public website opts back in.
+  robots: { index: false, follow: false },
   // Lets inspectors add the app to their home screen and open it full screen.
   appleWebApp: { capable: true, title: "Been", statusBarStyle: "default" },
 };

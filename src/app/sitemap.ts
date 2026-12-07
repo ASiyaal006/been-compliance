@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getMarketingOrigin } from "@/lib/marketing";
+import { SITEMAP_PATHS } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getMarketingOrigin();
-  return ["", "/services/product-inspections", "/services/loler-puwer", "/about", "/quote", "/privacy"].map(
-    (path) => ({ url: `${origin}${path}`, changeFrequency: "monthly", priority: path === "" ? 1 : 0.7 }),
-  );
+  return SITEMAP_PATHS.map((path) => ({
+    url: `${origin}${path || "/"}`,
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : path.startsWith("/services") ? 0.9 : 0.5,
+  }));
 }

@@ -1,9 +1,47 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/site/json-ld";
 import { CheckItem, CtaBand, CtaButton, Eyebrow, Faq } from "@/components/site/site-chrome";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "LOLER, PUWER and PAT Inspections UK",
+    description:
+      "Independent UK inspection company. LOLER thorough examinations, PUWER inspections, PAT and load testing anywhere in the UK, plus pre-shipment product inspections for importers. Fixed prices, same-day reports.",
+    path: "",
+  }),
+  // The home page shows this title as-is, without the "| Been Compliance" suffix added to other pages.
+  title: { absolute: "LOLER, PUWER and PAT Inspections UK | Been Compliance" },
+};
+
+const FAQS = [
+    {
+      q: "Which areas do you cover?",
+      a: "The whole UK. We carry out LOLER, PUWER and PAT inspections on site anywhere in the UK, and arrange product inspections at factories overseas and at UK warehouses.",
+    },
+    {
+      q: "Are you UKAS accredited?",
+      a: "Not yet. We are working towards UKAS accreditation to ISO/IEC 17020, the standard for inspection bodies, and we run our inspections to that standard today. We'll always be clear about what we hold.",
+    },
+    {
+      q: "How quickly can you inspect?",
+      a: "For product inspections we usually need a few working days' notice before goods are ready. For LOLER and PUWER we aim to visit within five working days, sooner if an examination is overdue.",
+    },
+    {
+      q: "How much does an inspection cost?",
+      a: "Product inspections are priced per inspector day. LOLER examinations are priced per item with a minimum visit charge. Tell us what you need and we'll send a fixed price, with no hidden extras.",
+    },
+    {
+      q: "What do I receive afterwards?",
+      a: "A clear written report with photos and a pass or fail verdict. For lifting equipment you get a report that meets LOLER Schedule 1, plus access to your online portal and automatic reminders.",
+    },
+];
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQS)} />
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy">
         <div
@@ -17,13 +55,13 @@ export default function HomePage() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Eyebrow light>Independent inspection, UK based</Eyebrow>
+            <Eyebrow light>Independent inspection, covering the whole UK</Eyebrow>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
               Know it&rsquo;s right before it ships. Know it&rsquo;s safe before you lift.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              We check consumer products at the factory for UK importers and online sellers, and carry out LOLER and
-              PUWER thorough examinations on the equipment your team relies on every day.
+              We carry out LOLER thorough examinations, PUWER inspections and PAT testing on site anywhere in the UK,
+              and check consumer products at the factory for UK importers and online sellers.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <CtaButton href="/quote" variant="accent">
@@ -78,7 +116,7 @@ export default function HomePage() {
               points={[
                 "Vehicle lifts, patient hoists and tail lifts",
                 "Forklifts, chains, slings and lifting accessories",
-                "PUWER inspections, PAT and load testing",
+                "PUWER inspections, PAT testing and load testing",
               ]}
               href="/services/loler-puwer"
               icon={<HookIcon />}
@@ -185,26 +223,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl">
           <Eyebrow>Questions</Eyebrow>
           <h2 className="mt-3 mb-10 text-3xl font-semibold tracking-tight text-navy">Common questions</h2>
-          <Faq
-            items={[
-              {
-                q: "Are you UKAS accredited?",
-                a: "Not yet. We are working towards UKAS accreditation to ISO/IEC 17020, the standard for inspection bodies, and we run our inspections to that standard today. We'll always be clear about what we hold.",
-              },
-              {
-                q: "How quickly can you inspect?",
-                a: "For product inspections we usually need a few working days' notice before goods are ready. For LOLER and PUWER we aim to visit within five working days, sooner if an examination is overdue.",
-              },
-              {
-                q: "How much does an inspection cost?",
-                a: "Product inspections are priced per inspector day. LOLER examinations are priced per item with a minimum visit charge. Tell us what you need and we'll send a fixed price, with no hidden extras.",
-              },
-              {
-                q: "What do I receive afterwards?",
-                a: "A clear written report with photos and a pass or fail verdict. For lifting equipment you get a report that meets LOLER Schedule 1, plus access to your online portal and automatic reminders.",
-              },
-            ]}
-          />
+          <Faq items={FAQS} />
           <p className="mt-6 text-sm text-slate-500">
             Something else? <Link href="/quote" className="font-medium text-navy underline">Ask us directly</Link>.
           </p>

@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/site/json-ld";
 import { CheckItem, CtaBand, CtaButton, Eyebrow, Faq } from "@/components/site/site-chrome";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Product inspections for UK importers",
+const PATH = "/services/product-inspections";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Product Inspections for UK Importers",
   description:
-    "Pre-shipment, during-production and container loading inspections at your supplier's factory, plus UK arrival checks. AQL sampling and a photo report within 24 hours.",
-};
+    "Pre-shipment, during-production and container loading inspections at your supplier's factory, plus UK arrival checks. ISO 2859-1 AQL sampling and a photo report within 24 hours.",
+  path: PATH,
+});
 
-const SERVICES = [
+const SERVICES: { title: string; when: string; text: string; more?: { href: string; label: string } }[] = [
   {
     title: "Pre-shipment inspection",
     when: "When 80 to 100% of the order is packed",
+    more: { href: "/services/pre-shipment-inspection", label: "More about pre-shipment inspections" },
     text: "Our most popular check. We pull a random sample from the finished, packed goods and inspect it against your specification before you pay the balance.",
   },
   {
@@ -45,9 +52,41 @@ const CHECKS = [
   "Photos of every finding and a clear pass or fail",
 ];
 
+const FAQS = [
+    {
+      q: "Which countries do you cover?",
+      a: "We arrange factory inspections in the main sourcing countries for UK sellers, including China, India, Vietnam and Turkey, and we inspect goods on arrival anywhere in the UK. Tell us where your supplier is and we'll confirm.",
+    },
+    {
+      q: "How much notice do you need?",
+      a: "Ideally a week before goods are ready, but send your request as soon as you have a date and we'll do our best to fit it in.",
+    },
+    {
+      q: "What happens if the order fails?",
+      a: "You get a clear report showing exactly what failed, with photos, so you can ask your supplier to rework or replace before shipping. We can re-inspect once they've fixed it.",
+    },
+    {
+      q: "Do I need to tell my supplier?",
+      a: "Yes. We'll need the factory address and a contact, and we'll arrange the date with them directly so you don't have to.",
+    },
+];
+
 export default function ProductInspectionsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd({
+            name: "Product inspections",
+            serviceType: "Third-party product quality inspection",
+            description:
+              "Pre-production, during-production, pre-shipment, container loading and UK arrival inspections of consumer products for UK importers and online sellers.",
+            path: PATH,
+          }),
+          faqJsonLd(FAQS),
+          breadcrumbJsonLd([{ name: "Product inspections", path: PATH }]),
+        ]}
+      />
       <section className="bg-slate-50 px-4 py-20 sm:px-6 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
@@ -90,6 +129,11 @@ export default function ProductInspectionsPage() {
                 <h3 className="text-lg font-semibold text-navy">{s.title}</h3>
                 <p className="mt-1 text-sm font-medium text-[#b7791f]">{s.when}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{s.text}</p>
+                {s.more && (
+                  <Link href={s.more.href} className="mt-4 inline-block text-sm font-medium text-navy underline">
+                    {s.more.label}
+                  </Link>
+                )}
               </div>
             ))}
             <div className="flex flex-col justify-between rounded-2xl bg-slate-50 p-7">
@@ -164,26 +208,7 @@ export default function ProductInspectionsPage() {
         <div className="mx-auto max-w-3xl">
           <Eyebrow>Questions</Eyebrow>
           <h2 className="mt-3 mb-10 text-3xl font-semibold tracking-tight text-navy">Product inspection FAQs</h2>
-          <Faq
-            items={[
-              {
-                q: "Which countries do you cover?",
-                a: "We arrange factory inspections in the main sourcing countries for UK sellers, including China, India, Vietnam and Turkey, and we inspect goods on arrival anywhere in the UK. Tell us where your supplier is and we'll confirm.",
-              },
-              {
-                q: "How much notice do you need?",
-                a: "Ideally a week before goods are ready, but send your request as soon as you have a date and we'll do our best to fit it in.",
-              },
-              {
-                q: "What happens if the order fails?",
-                a: "You get a clear report showing exactly what failed, with photos, so you can ask your supplier to rework or replace before shipping. We can re-inspect once they've fixed it.",
-              },
-              {
-                q: "Do I need to tell my supplier?",
-                a: "Yes. We'll need the factory address and a contact, and we'll arrange the date with them directly so you don't have to.",
-              },
-            ]}
-          />
+          <Faq items={FAQS} />
         </div>
       </section>
 

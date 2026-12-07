@@ -5,6 +5,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } fr
 const NAV = [
   { href: "/services/product-inspections", label: "Product inspections" },
   { href: "/services/loler-puwer", label: "LOLER & PUWER" },
+  { href: "/services/pat-testing", label: "PAT testing" },
   { href: "/about", label: "About" },
 ];
 
@@ -78,8 +79,8 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-            Independent inspections for the goods UK businesses import and the equipment they lift with. Clear
-            reports, fast, and every certificate kept online.
+            Independent inspections across the whole UK, for the equipment businesses lift and work with and the goods
+            they import. Clear reports, fast, and every certificate kept online.
           </p>
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-500">
             We are working towards UKAS accreditation to ISO/IEC 17020. We do not currently hold UKAS accreditation.
@@ -88,10 +89,12 @@ export function SiteFooter() {
         <div>
           <h3 className="text-sm font-semibold text-white">Services</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/services/product-inspections" className="hover:text-white">Pre-shipment inspections</Link></li>
+            <li><Link href="/services/pre-shipment-inspection" className="hover:text-white">Pre-shipment inspections</Link></li>
             <li><Link href="/services/product-inspections#services" className="hover:text-white">Factory and production checks</Link></li>
             <li><Link href="/services/loler-puwer" className="hover:text-white">LOLER thorough examinations</Link></li>
-            <li><Link href="/services/loler-puwer#services" className="hover:text-white">PUWER, PAT and load testing</Link></li>
+            <li><Link href="/services/puwer-inspection" className="hover:text-white">PUWER inspections</Link></li>
+            <li><Link href="/services/pat-testing" className="hover:text-white">PAT testing</Link></li>
+            <li><Link href="/services/loler-puwer#services" className="hover:text-white">Load testing</Link></li>
           </ul>
         </div>
         <div>

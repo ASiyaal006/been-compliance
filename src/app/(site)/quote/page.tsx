@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CheckItem, Eyebrow } from "@/components/site/site-chrome";
 import { QuoteForm } from "@/components/site/quote-form";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get a quote",
-  description: "Request a fixed price for a product inspection or a LOLER or PUWER examination.",
-};
+  description:
+    "Request a fixed price for a LOLER examination, PUWER inspection, PAT testing or a product inspection, anywhere in the UK. We usually reply within one working day.",
+  path: "/quote",
+});
 
 type Props = { searchParams: Promise<{ service?: string }> };
 
