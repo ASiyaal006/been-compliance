@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/site/json-ld";
+import { PilotOffer, SampleReport } from "@/components/site/offer-sections";
 import { CheckItem, CtaBand, CtaButton, Eyebrow, Faq } from "@/components/site/site-chrome";
+import { PILOT_PRICE, SAMPLE_REPORT_URL } from "@/lib/offers";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Consumer Product Inspections for UK Importers",
+    title: "UK Goods-In Inspections and Product Inspections for Importers",
     description:
-      "Consumer product inspection company for UK importers and Amazon and Shopify sellers: pre-shipment, during-production and container loading inspections at the factory. AQL sampling, photo report in 24 hours. Plus LOLER and PUWER.",
+      "Independent goods-in checks on imported stock at your UK warehouse, 3PL or FBA prep centre: catch faulty stock before you sell it or pay the supplier. AQL sampling, photo report in 24 hours. Factory inspections overseas too.",
     path: "",
   }),
   // The home page shows this title as-is, without the "| Been Compliance" suffix added to other pages.
-  title: { absolute: "Consumer Product Inspections for UK Importers | Been Compliance" },
+  title: { absolute: "UK Goods-In and Product Inspections for Importers | Been Compliance" },
 };
 
 const FAQS = [
     {
       q: "Which areas do you cover?",
-      a: "We arrange product inspections at supplier factories in China, India, Vietnam, Turkey and other sourcing countries, and at warehouses anywhere in the UK. Our LOLER, PUWER and PAT inspections also cover the whole UK.",
+      a: "We check imported stock at warehouses, 3PLs and FBA prep centres anywhere in the UK. Through partner inspectors we also cover supplier factories in China, India, Vietnam, Turkey and other sourcing countries. Our LOLER, PUWER and PAT inspections cover the whole UK.",
     },
     {
       q: "Are you UKAS accredited?",
@@ -26,11 +28,11 @@ const FAQS = [
     },
     {
       q: "How quickly can you inspect?",
-      a: "For product inspections we usually need a few working days' notice before goods are ready. For LOLER and PUWER we aim to visit within five working days, sooner if an examination is overdue.",
+      a: "For a UK goods-in check we can usually be on site within a few working days of your request, sooner if stock is waiting to go live. Factory inspections overseas need a few working days' notice before goods are ready. For LOLER and PUWER we aim to visit within five working days.",
     },
     {
       q: "How much does an inspection cost?",
-      a: "Product inspections are priced per inspector day. LOLER examinations are priced per item with a minimum visit charge. Tell us what you need and we'll send a fixed price, with no hidden extras.",
+      a: `Product inspections are priced per inspector day, and most goods-in checks take one day. Our first three pilot clients pay ${PILOT_PRICE} for their first UK goods-in check. LOLER examinations are priced per item with a minimum visit charge. We always send a fixed price before booking.`,
     },
     {
       q: "What do I receive afterwards?",
@@ -55,28 +57,28 @@ export default function HomePage() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Eyebrow light>Consumer product inspections for UK importers</Eyebrow>
+            <Eyebrow light>UK goods-in checks for imported stock</Eyebrow>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
-              Check your products at the factory, before they ship to the UK
+              Catch faulty stock before you sell it or pay the supplier
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Independent consumer product inspections for importers, Amazon and Shopify sellers. We check your goods
-              against your spec at the supplier&rsquo;s factory, using AQL sampling, and send a photo report within 24
-              hours, before you pay the balance.
+              An independent inspector checks your delivery at your UK warehouse, 3PL or FBA prep centre, using AQL
+              sampling. You get a clear pass or fail and a photo report within 24 hours, before the stock goes live or
+              the balance is paid.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <CtaButton href="/quote?service=pre-shipment" variant="accent">
-                Book a product inspection
+              <CtaButton href="/quote?service=uk-arrival" variant="accent">
+                Book a goods-in check
               </CtaButton>
-              <CtaButton href="#services" variant="ghostLight">
-                See our services
+              <CtaButton href={SAMPLE_REPORT_URL} variant="ghostLight">
+                See a sample report
               </CtaButton>
             </div>
             <ul className="mt-10 grid gap-3 text-sm text-slate-300 sm:grid-cols-2">
+              <CheckItem light>Anywhere in the UK</CheckItem>
               <CheckItem light>Photo report within 24 hours</CheckItem>
               <CheckItem light>ISO 2859-1 (AQL) sampling</CheckItem>
-              <CheckItem light>China, India, Vietnam and more</CheckItem>
-              <CheckItem light>Every report kept in your online portal</CheckItem>
+              <CheckItem light>Independent evidence for supplier claims</CheckItem>
             </ul>
           </div>
           <HeroReportCard />
@@ -89,26 +91,38 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <Eyebrow>What we do</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-              Two kinds of inspection, one standard of care
+              Independent checks on the stock you sell
             </h2>
             <p className="mt-4 text-lg text-slate-600">
-              Whether it&rsquo;s a container of goods leaving a factory or a vehicle lift in your workshop, you get a
+              Whether it&rsquo;s a container that has just landed at your 3PL or an order still at the factory, you get a
               trained inspector, an honest verdict and a report you can act on.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
             <ServiceCard
-              tag="For importers, Amazon and Shopify sellers"
-              title="Consumer product inspections"
-              text="We visit the factory before you pay the balance and check your goods against your spec, using recognised AQL sampling. Faults are found while you can still do something about them."
+              tag="For Amazon and Shopify sellers, wholesalers and retailers"
+              title="UK goods-in checks"
+              text="We check your delivery where it lands in the UK, before it goes live or reaches customers, and give you independent evidence if the supplier got it wrong."
+              points={[
+                "At your warehouse, 3PL or FBA prep centre",
+                "Counts, labels, FNSKU barcodes and UK markings",
+                "Function and workmanship on a random sample",
+              ]}
+              href="/services/uk-goods-in-inspection"
+              icon={<BoxIcon />}
+            />
+            <ServiceCard
+              tag="For importers ordering from overseas"
+              title="Factory inspections overseas"
+              text="Through our partner inspectors, we check goods at your supplier's factory before you pay the balance, using recognised AQL sampling."
               points={[
                 "Pre-shipment and during-production inspections",
                 "Container loading checks",
-                "UK arrival inspections at your warehouse or 3PL",
+                "China, India, Vietnam and more",
               ]}
               href="/services/product-inspections"
-              icon={<BoxIcon />}
+              icon={<GlobeIcon />}
             />
             <ServiceCard
               tag="For garages, care homes, fleets and warehouses"
@@ -189,35 +203,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Founding client offer */}
-      <section className="px-4 pb-20 sm:px-6 md:pb-24">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-[#f5b335]/40 bg-[#fff8eb] p-8 sm:p-12">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-            <div>
-              <Eyebrow>Founding client offer</Eyebrow>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-navy">
-                Join our first 20 clients and save
-              </h2>
-              <p className="mt-4 text-slate-700">
-                We&rsquo;re a new firm building long-term relationships. Our first clients get a lower price in
-                return for honest feedback and, if they&rsquo;re happy, a short review.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <OfferCard
-                title="Product inspections"
-                big="Half price"
-                text="Your first inspection at half our standard rate."
-              />
-              <OfferCard
-                title="LOLER and PUWER"
-                big="40% off"
-                text="Your first visit, with the same price held for 12 months."
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <SampleReport />
+
+      <div className="pb-8">
+        <PilotOffer />
+      </div>
 
       {/* FAQ */}
       <section className="bg-slate-50 px-4 py-20 sm:px-6 md:py-24">
@@ -233,8 +223,8 @@ export default function HomePage() {
 
       <div className="pt-20">
         <CtaBand
-          title="Got an order shipping or an exam due?"
-          text="Send us the details and we'll come back with a fixed price, usually within one working day."
+          title="Delivery landing soon?"
+          text="Tell us what's arriving and where, and we'll come back with a fixed price, usually within one working day."
         />
       </div>
     </>
@@ -275,16 +265,6 @@ function ServiceCard({
   );
 }
 
-function OfferCard({ title, big, text }: { title: string; big: string; text: string }) {
-  return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
-      <p className="text-sm font-medium text-slate-500">{title}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight text-navy">{big}</p>
-      <p className="mt-2 text-sm text-slate-600">{text}</p>
-    </div>
-  );
-}
-
 /** Illustrative product inspection summary, drawn in HTML. */
 function HeroReportCard() {
   return (
@@ -292,9 +272,9 @@ function HeroReportCard() {
       <div className="rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Pre-shipment inspection</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-400">UK goods-in check</p>
             <p className="mt-1 font-semibold text-navy">Stainless steel cookware set</p>
-            <p className="text-sm text-slate-500">Order quantity 3,200 · Sample 125</p>
+            <p className="text-sm text-slate-500">Delivery 3,200 units · Sample 125</p>
           </div>
           <span className="rounded-full bg-success-bg px-3 py-1 text-xs font-semibold text-success">PASS</span>
         </div>
@@ -315,8 +295,8 @@ function HeroReportCard() {
         </div>
         <div className="mt-5 space-y-2.5 text-sm">
           {[
-            ["Packaging and labelling", true],
-            ["Dimensions and weight", true],
+            ["Carton count and FNSKU labels", true],
+            ["UKCA marking and warnings", true],
             ["Function and safety tests", true],
             ["Workmanship", true],
           ].map(([label]) => (
@@ -387,6 +367,15 @@ function BoxIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
       <path d="M21 7.5 12 3 3 7.5m18 0-9 4.5m9-4.5v9L12 21m0-9L3 7.5m9 4.5v9M3 7.5v9L12 21" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" strokeLinejoin="round" />
     </svg>
   );
 }

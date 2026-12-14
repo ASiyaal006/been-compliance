@@ -14,10 +14,10 @@ export function getMarketingOrigin(): string {
 }
 
 export const QUOTE_SERVICES = [
-  { value: "pre-shipment", label: "Pre-shipment product inspection" },
+  { value: "uk-arrival", label: "UK goods-in check (warehouse, 3PL or prep centre)" },
+  { value: "pre-shipment", label: "Pre-shipment inspection at the factory" },
   { value: "production", label: "During-production or factory check" },
   { value: "loading", label: "Container loading check" },
-  { value: "uk-arrival", label: "UK arrival inspection (warehouse or 3PL)" },
   { value: "loler", label: "LOLER thorough examination" },
   { value: "puwer", label: "PUWER inspection" },
   { value: "pat", label: "Electrical testing (PAT)" },

@@ -83,11 +83,12 @@ export default function PreShipmentInspectionPage() {
       faqs={FAQS}
       related={[
         { href: "/services/product-inspections", label: "All product inspection types" },
+        { href: "/services/uk-goods-in-inspection", label: "UK goods-in checks" },
         { href: "/quote?service=pre-shipment", label: "Get a pre-shipment inspection quote" },
       ]}
       cta={{
         title: "Order nearly ready to ship?",
-        text: "Founding clients get their first inspection at half price. Tell us about your order.",
+        text: "Tell us the product, quantity and factory location and we'll send a fixed price. Stock already in the UK? Ask about a goods-in check.",
       }}
     />
   );

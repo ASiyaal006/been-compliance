@@ -11,10 +11,11 @@ const label = "block text-sm font-medium text-slate-700";
 
 export function QuoteForm({ initialService }: { initialService?: string }) {
   const valid = QUOTE_SERVICES.some((s) => s.value === initialService);
-  const [service, setService] = useState<QuoteService>(valid ? (initialService as QuoteService) : "pre-shipment");
+  const [service, setService] = useState<QuoteService>(valid ? (initialService as QuoteService) : "uk-arrival");
   const [state, action, pending] = useActionState<QuoteState, FormData>(submitQuote, { status: "idle" });
   const [startedAt] = useState(() => Date.now());
   const isProduct = PRODUCT_SERVICES.includes(service);
+  const isUk = service === "uk-arrival";
 
   // Count a Google Ads conversion once the quote request has gone through.
   useEffect(() => {
@@ -99,23 +100,23 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
         </div>
         <div>
           <label htmlFor="location" className={label}>
-            {isProduct ? "Factory location (city, country)" : "Site postcode or town"}
+            {isUk ? "Where are the goods? (town or postcode)" : isProduct ? "Factory location (city, country)" : "Site postcode or town"}
           </label>
           <input
             id="location"
             name="location"
-            placeholder={isProduct ? "e.g. Ningbo, China" : "e.g. B12 0AA"}
+            placeholder={isUk ? "e.g. 3PL in Northampton, NN4" : isProduct ? "e.g. Ningbo, China" : "e.g. B12 0AA"}
             className={input}
           />
         </div>
         <div>
           <label htmlFor="quantity" className={label}>
-            {isProduct ? "Order quantity" : "Roughly how many items?"}
+            {isUk ? "Delivery size" : isProduct ? "Order quantity" : "Roughly how many items?"}
           </label>
           <input
             id="quantity"
             name="quantity"
-            placeholder={isProduct ? "e.g. 3,000 units" : "e.g. 2 vehicle lifts, 6 slings"}
+            placeholder={isUk ? "e.g. 3,000 units in 250 cartons" : isProduct ? "e.g. 3,000 units" : "e.g. 2 vehicle lifts, 6 slings"}
             className={input}
           />
         </div>
@@ -123,7 +124,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
 
       <div>
         <label htmlFor="timing" className={label}>
-          {isProduct ? "When will goods be ready?" : "When is it due?"}
+          {isUk ? "When do the goods arrive?" : isProduct ? "When will goods be ready?" : "When is it due?"}
         </label>
         <input
           id="timing"

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, REGISTERED_OFFICE } from "@/lib/company";
 
 const NAV = [
+  { href: "/services/uk-goods-in-inspection", label: "UK goods-in checks" },
   { href: "/services/product-inspections", label: "Product inspections" },
-  { href: "/services/pre-shipment-inspection", label: "Pre-shipment inspection" },
   { href: "/services/loler-puwer", label: "LOLER & PUWER" },
   { href: "/about", label: "About" },
 ];
@@ -89,6 +89,7 @@ export function SiteFooter() {
         <div>
           <h3 className="text-sm font-semibold text-white">Services</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
+            <li><Link href="/services/uk-goods-in-inspection" className="hover:text-white">UK goods-in checks</Link></li>
             <li><Link href="/services/pre-shipment-inspection" className="hover:text-white">Pre-shipment inspections</Link></li>
             <li><Link href="/services/product-inspections#services" className="hover:text-white">Factory and production checks</Link></li>
             <li><Link href="/services/loler-puwer" className="hover:text-white">LOLER thorough examinations</Link></li>

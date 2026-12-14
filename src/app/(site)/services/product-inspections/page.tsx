@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/site/json-ld";
 import { CheckItem, CtaBand, CtaButton, Eyebrow, Faq } from "@/components/site/site-chrome";
+import { PILOT_PRICE } from "@/lib/offers";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const PATH = "/services/product-inspections";
@@ -15,10 +16,16 @@ export const metadata: Metadata = pageMetadata({
 
 const SERVICES: { title: string; when: string; text: string; more?: { href: string; label: string } }[] = [
   {
+    title: "UK goods-in check",
+    when: "When the delivery lands at your warehouse, 3PL or prep centre",
+    more: { href: "/services/uk-goods-in-inspection", label: "More about goods-in checks" },
+    text: "Our most requested check. We inspect the stock where it lands in the UK, before it goes live on Amazon or reaches your customers, and give you independent evidence for any supplier claim.",
+  },
+  {
     title: "Pre-shipment inspection",
     when: "When 80 to 100% of the order is packed",
     more: { href: "/services/pre-shipment-inspection", label: "More about pre-shipment inspections" },
-    text: "Our most popular check. We pull a random sample from the finished, packed goods and inspect it against your specification before you pay the balance.",
+    text: "Done at the supplier's factory through our partner inspectors. We pull a random sample from the finished, packed goods and inspect it against your specification before you pay the balance.",
   },
   {
     title: "During-production inspection",
@@ -35,11 +42,7 @@ const SERVICES: { title: string; when: string; text: string; more?: { href: stri
     when: "On loading day",
     text: "We count the cartons, check their condition and watch them loaded and sealed, so the right goods leave in the right state.",
   },
-  {
-    title: "UK arrival inspection",
-    when: "At your warehouse, prep centre or 3PL",
-    text: "Goods already in the UK? We inspect them on arrival before they go live on Amazon or reach your customers.",
-  },
+
 ];
 
 const CHECKS = [
@@ -55,7 +58,7 @@ const CHECKS = [
 const FAQS = [
     {
       q: "Which countries do you cover?",
-      a: "We arrange factory inspections in the main sourcing countries for UK sellers, including China, India, Vietnam and Turkey, and we inspect goods on arrival anywhere in the UK. Tell us where your supplier is and we'll confirm.",
+      a: "We inspect goods on arrival anywhere in the UK. Through partner inspectors we also arrange factory inspections in the main sourcing countries for UK sellers, including China, India, Vietnam and Turkey. Tell us where your goods are and we'll confirm.",
     },
     {
       q: "How much notice do you need?",
@@ -92,14 +95,15 @@ export default function ProductInspectionsPage() {
           <div>
             <Eyebrow>Consumer product inspections</Eyebrow>
             <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-navy sm:text-5xl">
-              Consumer product inspections at the factory, before you pay the balance
+              Product inspections in the UK and at the factory
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-              For UK importers, brands and Amazon, eBay and Shopify sellers sourcing from overseas. Our inspectors visit
-              your supplier, check the order against your specification, and send you a photo report within 24 hours.
+              For UK importers, brands, wholesalers and Amazon, eBay and Shopify sellers. We check your goods against
+              your specification when they land in the UK, or at your supplier&rsquo;s factory before they ship, and
+              send you a photo report within 24 hours.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <CtaButton href="/quote?service=pre-shipment">Book an inspection</CtaButton>
+              <CtaButton href="/quote?service=uk-arrival">Book an inspection</CtaButton>
               <CtaButton href="#services" variant="ghost">
                 Inspection types
               </CtaButton>
@@ -214,7 +218,7 @@ export default function ProductInspectionsPage() {
 
       <CtaBand
         title="Production run coming up?"
-        text="Founding clients get their first inspection at half price. Tell us about your order."
+        text={`Our first three pilot clients pay ${PILOT_PRICE} for their first UK goods-in check. Tell us about your order.`}
       />
     </>
   );

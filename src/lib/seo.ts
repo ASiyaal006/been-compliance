@@ -12,6 +12,7 @@ export const OG_IMAGE = { url: "/brand/og-image.png", width: 1200, height: 630, 
 /** Public pages listed in sitemap.xml. Add a page here when you add one under src/app/(site). */
 export const SITEMAP_PATHS = [
   "",
+  "/services/uk-goods-in-inspection",
   "/services/product-inspections",
   "/services/pre-shipment-inspection",
   "/services/loler-puwer",
