@@ -3,7 +3,9 @@ import { getMarketingOrigin } from "@/lib/marketing";
 import { SITEMAP_PATHS } from "@/lib/seo";
 
 // Consumer product inspections are the main business, so their pages get the highest priority.
-const PRODUCT_PATHS: string[] = ["/services/product-inspections", "/services/pre-shipment-inspection"];
+const PRODUCT_PATHS: string[] = [
+  "/services/uk-goods-in-inspection",
+  "/services/product-inspections", "/services/pre-shipment-inspection"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getMarketingOrigin();

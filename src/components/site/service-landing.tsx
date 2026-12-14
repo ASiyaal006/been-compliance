@@ -28,6 +28,7 @@ export function ServiceLanding({
   faqs,
   related,
   cta,
+  extra,
   schema,
 }: {
   path: string;
@@ -40,6 +41,8 @@ export function ServiceLanding({
   faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
   cta: { title: string; text: string };
+  /** Extra sections shown after the main content and before the FAQs, e.g. an offer. */
+  extra?: ReactNode;
   schema: { name: string; serviceType: string; description: string; areaServed?: string };
 }) {
   return (
@@ -100,6 +103,8 @@ export function ServiceLanding({
           ))}
         </div>
       </section>
+
+      {extra}
 
       <section id="faqs" className="scroll-mt-20 bg-slate-50 px-4 py-20 sm:px-6 md:py-24">
         <div className="mx-auto max-w-3xl">

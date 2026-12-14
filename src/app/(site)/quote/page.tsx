@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PILOT_PRICE } from "@/lib/offers";
 import { pageMetadata } from "@/lib/seo";
 import { CheckItem, Eyebrow } from "@/components/site/site-chrome";
 import { QuoteForm } from "@/components/site/quote-form";
@@ -7,7 +8,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/company";
 export const metadata: Metadata = pageMetadata({
   title: "Get a quote",
   description:
-    "Request a fixed price for a LOLER examination, PUWER inspection, PAT testing or a product inspection, anywhere in the UK. We usually reply within one working day.",
+    "Request a fixed price for a UK goods-in check, a product inspection, a LOLER examination, PUWER inspection or PAT testing, anywhere in the UK. We usually reply within one working day.",
   path: "/quote",
 });
 
@@ -28,7 +29,7 @@ export default async function QuotePage({ searchParams }: Props) {
           </p>
           <ul className="mt-8 space-y-3 text-[15px] text-slate-700">
             <CheckItem>No obligation, no hidden extras</CheckItem>
-            <CheckItem>Founding client discounts for our first 20 clients</CheckItem>
+            <CheckItem>{`Pilot price of ${PILOT_PRICE} for the first goods-in check of our first three clients`}</CheckItem>
             <CheckItem>Overdue LOLER examinations prioritised</CheckItem>
           </ul>
           <div className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
