@@ -225,8 +225,10 @@ export function DashboardSidebar({
         <Link
           href="/dashboard"
           className="flex size-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15"
+          aria-label="Been Compliance dashboard"
         >
-          <span className="text-sm font-bold tracking-tight">B</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo */}
+          <img src="/brand/icon-reversed.svg" alt="" width={28} height={28} className="size-7" />
         </Link>
         <div>
           <p className="text-sm font-semibold tracking-tight">Been Compliance</p>
