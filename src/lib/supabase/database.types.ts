@@ -426,6 +426,104 @@ export type Database = {
           },
         ];
       };
+      inspection_rates: {
+        Row: {
+          country_code: string;
+          country_name: string;
+          currency: string;
+          day_rate: number;
+          margin_percent: number;
+          travel_fee: number;
+          min_price: number;
+          pilot_price: number | null;
+          pilot_places_left: number;
+          active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          country_code: string;
+          country_name: string;
+          currency?: string;
+          day_rate: number;
+          margin_percent?: number;
+          travel_fee?: number;
+          min_price?: number;
+          pilot_price?: number | null;
+          pilot_places_left?: number;
+          active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["inspection_rates"]["Insert"]>;
+        Relationships: [];
+      };
+      instant_quotes: {
+        Row: {
+          id: string;
+          service: string;
+          product: string;
+          category: string | null;
+          complexity: string | null;
+          units: number;
+          cartons: number | null;
+          country_code: string;
+          location: string;
+          goods_ready: string;
+          sample_size: number | null;
+          inspector_days: number | null;
+          currency: string | null;
+          price: number | null;
+          standard_price: number | null;
+          is_pilot: boolean;
+          priced: boolean;
+          manual_reason: string | null;
+          checks: string[];
+          ai_used: boolean;
+          status: "Quoted" | "Booked" | "Confirmed" | "Cancelled";
+          name: string | null;
+          company: string | null;
+          email: string | null;
+          phone: string | null;
+          notes: string | null;
+          booked_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          service: string;
+          product: string;
+          category?: string | null;
+          complexity?: string | null;
+          units: number;
+          cartons?: number | null;
+          country_code: string;
+          location?: string;
+          goods_ready?: string;
+          sample_size?: number | null;
+          inspector_days?: number | null;
+          currency?: string | null;
+          price?: number | null;
+          standard_price?: number | null;
+          is_pilot?: boolean;
+          priced?: boolean;
+          manual_reason?: string | null;
+          checks?: string[];
+          ai_used?: boolean;
+          status?: "Quoted" | "Booked" | "Confirmed" | "Cancelled";
+          name?: string | null;
+          company?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          notes?: string | null;
+          booked_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["instant_quotes"]["Insert"]>;
+        Relationships: [];
+      };
       contractors: {
         Row: {
           id: string;
@@ -524,6 +622,7 @@ export type Database = {
     Functions: {
       current_contractor_id: { Args: Record<string, never>; Returns: string | null };
       find_user_by_email: { Args: { p_email: string }; Returns: { id: string; full_name: string | null }[] };
+      take_pilot_place: { Args: { p_country: string }; Returns: boolean };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

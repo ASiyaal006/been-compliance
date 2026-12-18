@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { sendEmail } from "@/lib/email/send-email";
-import { createSupabaseAdmin } from "@/lib/supabase/admin";
+import { enquiryRecipients, escapeHtml } from "@/lib/email/enquiry";
 import { QUOTE_SERVICES } from "@/lib/marketing";
 import { CONTACT_EMAIL, CONTACT_LINE, REGISTERED_OFFICE } from "@/lib/company";
 
@@ -21,30 +21,6 @@ const QuoteSchema = z.object({
   timing: z.string().trim().max(200).optional().default(""),
   details: z.string().trim().min(10, "Tell us a little about what you need.").max(5000),
 });
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
-
-/** Where enquiries go: QUOTE_TO_EMAIL if set, otherwise every Been Compliance admin login. */
-async function enquiryRecipients(): Promise<string[]> {
-  const configured = (process.env.QUOTE_TO_EMAIL ?? "")
-    .split(",")
-    .map((e) => e.trim())
-    .filter(Boolean);
-  if (configured.length) return configured;
-
-  const admin = createSupabaseAdmin();
-  const { data: profiles, error } = await admin.from("profiles").select("id").eq("is_been_admin", true);
-  if (error) throw new Error(error.message);
-  const ids = new Set((profiles ?? []).map((p) => p.id));
-  const emails: string[] = [];
-  for (const id of ids) {
-    const { data } = await admin.auth.admin.getUserById(id);
-    if (data.user?.email) emails.push(data.user.email);
-  }
-  return emails;
-}
 
 export async function submitQuote(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
   // Spam traps: a hidden field people never fill, and a form filled in under 3 seconds.

@@ -114,6 +114,7 @@ export default function UkGoodsInInspectionPage() {
       related={[
         { href: "/services/product-inspections", label: "All product inspection types" },
         { href: "/services/pre-shipment-inspection", label: "Pre-shipment inspections overseas" },
+        { href: "/quote/instant?service=uk-arrival", label: "Get an instant goods-in check price" },
         { href: "/quote?service=uk-arrival", label: "Get a goods-in check quote" },
       ]}
       cta={{
