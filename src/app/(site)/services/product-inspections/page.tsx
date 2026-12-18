@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/site/json-ld";
+import { PilotOffer } from "@/components/site/offer-sections";
 import { CheckItem, CtaBand, CtaButton, Eyebrow, Faq } from "@/components/site/site-chrome";
 import { PILOT_PRICE } from "@/lib/offers";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -102,6 +103,9 @@ export default function ProductInspectionsPage() {
               your specification when they land in the UK, or at your supplier&rsquo;s factory before they ship, and
               send you a photo report within 24 hours.
             </p>
+            <p className="mt-6 inline-flex rounded-full bg-[#fff8eb] px-4 py-2 text-sm font-medium text-navy ring-1 ring-[#f5b335]/50">
+              Pilot offer: your first UK goods-in check for {PILOT_PRICE}, fixed price
+            </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <CtaButton href="/quote?service=uk-arrival">Book an inspection</CtaButton>
               <CtaButton href="#services" variant="ghost">
@@ -156,6 +160,8 @@ export default function ProductInspectionsPage() {
           </div>
         </div>
       </section>
+
+      <PilotOffer />
 
       <section className="bg-slate-50 px-4 py-20 sm:px-6 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
