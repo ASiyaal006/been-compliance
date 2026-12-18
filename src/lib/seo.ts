@@ -20,6 +20,7 @@ export const SITEMAP_PATHS = [
   "/services/pat-testing",
   "/about",
   "/quote",
+  "/quote/instant",
   "/privacy",
 ] as const;
 

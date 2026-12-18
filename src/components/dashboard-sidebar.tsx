@@ -62,6 +62,12 @@ const nav: {
     role: "admin",
   },
   {
+    label: "Pricing",
+    href: "/admin/pricing",
+    match: (p: string) => p.startsWith("/admin/pricing"),
+    role: "admin",
+  },
+  {
     label: "Settings",
     href: "/settings",
     match: (p: string) => p === "/settings" || p.startsWith("/settings/"),
@@ -182,6 +188,20 @@ function NavIconDispatch() {
   );
 }
 
+function NavIconPricing() {
+  return (
+    <svg className="size-5 shrink-0 opacity-90" aria-hidden fill="none" viewBox="0 0 24 24">
+      <path
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M9.5 4.5H5a.5.5 0 0 0-.5.5v4.5a1 1 0 0 0 .29.71l9.5 9.5a1 1 0 0 0 1.42 0l4.5-4.5a1 1 0 0 0 0-1.42l-9.5-9.5a1 1 0 0 0-.71-.29ZM8 8h.01"
+      />
+    </svg>
+  );
+}
+
 function NavIconCustomers() {
   return (
     <svg className="size-5 shrink-0 opacity-90" aria-hidden fill="none" viewBox="0 0 24 24">
@@ -205,6 +225,7 @@ const navIcons: Record<string, () => React.ReactElement> = {
   "My jobs": NavIconJobs,
   Dispatch: NavIconDispatch,
   Customers: NavIconCustomers,
+  Pricing: NavIconPricing,
   Settings: NavIconSettings,
 };
 
