@@ -13,6 +13,7 @@ export const OG_IMAGE = { url: "/brand/og-image.png", width: 1200, height: 630, 
 export const SITEMAP_PATHS = [
   "",
   "/services/uk-goods-in-inspection",
+  "/services/amazon-fba-inspection",
   "/services/product-inspections",
   "/services/pre-shipment-inspection",
   "/services/loler-puwer",
