@@ -15,6 +15,7 @@ export function getMarketingOrigin(): string {
 
 export const QUOTE_SERVICES = [
   { value: "uk-arrival", label: "UK goods-in check (warehouse, 3PL or prep centre)" },
+  { value: "ireland-arrival", label: "Goods-in check in Ireland or Northern Ireland" },
   { value: "pre-shipment", label: "Pre-shipment inspection at the factory" },
   { value: "production", label: "During-production or factory check" },
   { value: "loading", label: "Container loading check" },
@@ -27,4 +28,10 @@ export const QUOTE_SERVICES = [
 
 export type QuoteService = (typeof QUOTE_SERVICES)[number]["value"];
 
-export const PRODUCT_SERVICES: readonly QuoteService[] = ["pre-shipment", "production", "loading", "uk-arrival"];
+export const PRODUCT_SERVICES: readonly QuoteService[] = [
+  "pre-shipment",
+  "production",
+  "loading",
+  "uk-arrival",
+  "ireland-arrival",
+];
