@@ -524,6 +524,65 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["instant_quotes"]["Insert"]>;
         Relationships: [];
       };
+      issued_certificates: {
+        Row: {
+          id: string;
+          code: string;
+          kind: "product_inspection";
+          order_id: string | null;
+          client_id: string | null;
+          version: number;
+          previous_certificate_id: string | null;
+          superseded_by: string | null;
+          status: "issued" | "superseded" | "withdrawn";
+          defect_flag: boolean;
+          expires_on: string | null;
+          details: Json;
+          issued_by: string | null;
+          issued_at: string;
+          pdf_path: string | null;
+          pdf_sha256: string | null;
+          withdrawn_at: string | null;
+          withdrawn_reason: string | null;
+          scan_count: number;
+          last_scanned_at: string | null;
+          pdf_checks_passed: number;
+          pdf_checks_failed: number;
+        };
+        Insert: never;
+        Update: {
+          status?: "issued" | "superseded" | "withdrawn";
+          pdf_path?: string | null;
+          pdf_sha256?: string | null;
+          withdrawn_at?: string | null;
+          withdrawn_reason?: string | null;
+        };
+        Relationships: [];
+      };
+      certificate_events: {
+        Row: {
+          id: string;
+          certificate_id: string;
+          event: "issued" | "superseded" | "withdrawn";
+          actor: string | null;
+          reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          certificate_id: string;
+          event: "issued" | "superseded" | "withdrawn";
+          actor?: string | null;
+          reason?: string | null;
+        };
+        Update: never;
+        Relationships: [];
+      };
+      certificate_settings: {
+        Row: { id: boolean; show_inspector_names: boolean; updated_at: string };
+        Insert: { id?: boolean; show_inspector_names?: boolean; updated_at?: string };
+        Update: { show_inspector_names?: boolean; updated_at?: string };
+        Relationships: [];
+      };
       contractors: {
         Row: {
           id: string;
@@ -622,6 +681,22 @@ export type Database = {
     Functions: {
       current_contractor_id: { Args: Record<string, never>; Returns: string | null };
       find_user_by_email: { Args: { p_email: string }; Returns: { id: string; full_name: string | null }[] };
+      issue_certificate: {
+        Args: {
+          p_code: string;
+          p_kind: string;
+          p_order_id: string;
+          p_client_id: string | null;
+          p_details: Json;
+          p_defect_flag: boolean;
+          p_expires_on: string | null;
+          p_issued_by: string | null;
+        };
+        Returns: Database["public"]["Tables"]["issued_certificates"]["Row"];
+      };
+      rate_limit_hit: { Args: { p_key: string; p_max: number; p_window_seconds: number }; Returns: boolean };
+      record_certificate_scan: { Args: { p_certificate_id: string }; Returns: undefined };
+      record_certificate_pdf_check: { Args: { p_certificate_id: string; p_matched: boolean }; Returns: undefined };
       take_pilot_place: { Args: { p_country: string }; Returns: boolean };
     };
     Enums: Record<string, never>;

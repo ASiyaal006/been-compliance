@@ -68,6 +68,12 @@ const nav: {
     role: "admin",
   },
   {
+    label: "Verification",
+    href: "/admin/verification",
+    match: (p: string) => p.startsWith("/admin/verification"),
+    role: "admin",
+  },
+  {
     label: "Settings",
     href: "/settings",
     match: (p: string) => p === "/settings" || p.startsWith("/settings/"),

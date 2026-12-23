@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PrintReportButton } from "@/components/print-report-button";
 import { assessAql } from "@/lib/aql";
+import type { ReportCertificate } from "@/lib/certificates/report-qr";
 import type { ProductOrderDetail } from "@/lib/data/product-inspection-queries";
 import { formatLocation, mapsUrl } from "@/lib/inspection-location";
 import { CONTACT_LINE, REGISTERED_OFFICE } from "@/lib/company";
@@ -108,8 +109,11 @@ export function ProductInspectionReport({
   order,
   photoUrls,
   back,
+  certificate,
 }: {
   order: ProductOrderDetail;
+  /** The booking's current certificate: its QR and code go top-right on the report. */
+  certificate?: ReportCertificate | null;
   /** Signed photo links keyed by defect id. */
   photoUrls: Record<string, string>;
   /** Where the back link goes (defaults to the inspection workspace). */
@@ -145,6 +149,7 @@ export function ProductInspectionReport({
   const reportNo = `BC-PI-${order.id.slice(0, 8).toUpperCase()}`;
   const fileName = `Inspection report ${reportNo} ${order.productName}`.replace(/[\\/:*?"<>|]+/g, " ");
   const passed = result === "Pass";
+  const showQr = certificate ?? null;
 
   return (
     <>
@@ -160,7 +165,17 @@ export function ProductInspectionReport({
           </svg>
           {back?.label ?? "Back to inspection"}
         </Link>
-        <PrintReportButton fileName={fileName} />
+        <div className="flex shrink-0 items-center gap-2">
+          {certificate?.hasPdf ? (
+            <a
+              href={`/api/issued-certificates/${certificate.id}/pdf`}
+              className="hidden rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#002147] hover:bg-slate-50 sm:inline-flex"
+            >
+              Certificate PDF
+            </a>
+          ) : null}
+          <PrintReportButton fileName={fileName} />
+        </div>
       </header>
 
       <main className="flex-1 overflow-auto p-4 md:p-8 print:overflow-visible print:p-0">
@@ -188,18 +203,28 @@ export function ProductInspectionReport({
                 </p>
               </div>
             </div>
-            <dl className="text-right text-[11px] leading-5 text-white/80">
-              <div>
-                <dt className="inline">Report no. </dt>
-                <dd className="inline font-mono font-semibold text-white">{reportNo}</dd>
-              </div>
-              <div>
-                <dt className="inline">Issued </dt>
-                <dd className="inline font-semibold text-white">
-                  {finished ? (order.completedAtUk ?? "—") : "Draft, not issued"}
-                </dd>
-              </div>
-            </dl>
+            <div className="flex items-center gap-5">
+              <dl className="text-right text-[11px] leading-5 text-white/80">
+                <div>
+                  <dt className="inline">Report no. </dt>
+                  <dd className="inline font-mono font-semibold text-white">{reportNo}</dd>
+                </div>
+                <div>
+                  <dt className="inline">Issued </dt>
+                  <dd className="inline font-semibold text-white">
+                    {finished ? (order.completedAtUk ?? "—") : "Draft, not issued"}
+                  </dd>
+                </div>
+              </dl>
+              {finished && showQr ? (
+                // 2.6 cm square on A4 so a phone scans it at arm's length.
+                <figure className="flex w-[30mm] shrink-0 flex-col items-center rounded-md bg-white p-1.5 text-center text-[#002147]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={showQr.qrDataUrl} alt={`QR code to verify certificate ${showQr.code}`} className="size-[26mm]" />
+                  <figcaption className="mt-0.5 font-mono text-[9px] font-bold leading-tight">{showQr.code}</figcaption>
+                </figure>
+              ) : null}
+            </div>
           </div>
           <div className="h-1 bg-gradient-to-r from-[#c8a24a] via-[#e6c879] to-[#c8a24a]" aria-hidden />
 
@@ -416,7 +441,13 @@ export function ProductInspectionReport({
 
             <p className="text-[9px] leading-relaxed text-slate-500">
               This report covers only the goods sampled at the factory on the date shown, inspected by random sampling under
-              ISO 2859-1. It does not release the supplier from its contractual obligations. Report {reportNo}. Been
+              ISO 2859-1. It does not release the supplier from its contractual obligations. Report {reportNo}.{" "}
+              {finished && showQr ? (
+                <>
+                  Verify this certificate at {showQr.verifyHostPath} with code {showQr.code}.{" "}
+                </>
+              ) : null}
+              Been
               Compliance, registered office: {REGISTERED_OFFICE}. Contact: {CONTACT_LINE}.
             </p>
           </div>

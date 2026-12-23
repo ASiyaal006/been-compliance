@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { assessAql } from "@/lib/aql";
+import { issueProductCertificate } from "@/lib/certificates/issue";
 import { looksLikeUuid } from "@/lib/data/asset-queries";
 import { findContractorForUser } from "@/lib/contractors";
 import { DEFECT_PHOTOS_BUCKET, isOwnDefectPhotoPath } from "@/lib/defect-photos";
@@ -270,6 +271,18 @@ export async function saveInspection(raw: SaveInspectionInput): Promise<SaveInsp
 
   if (error) return { ok: false, error: error.code === "42703" ? NOT_SET_UP : error.message };
   if (!updated) return { ok: false, error: "You don't have permission to change this booking." };
+
+  if (raw.complete) {
+    // Every finished report gets a certificate with its own verification code; a re-finished one
+    // gets a new version and the old one shows Superseded. The result is saved either way, and an
+    // admin can issue the certificate from the booking page if this step fails.
+    const cert = await issueProductCertificate(raw.orderId, ctx.user.id).catch((e: unknown) => ({
+      ok: false as const,
+      error: e instanceof Error ? e.message : String(e),
+    }));
+    if (!cert.ok) console.error("[certificates] issue for order", raw.orderId, "failed:", cert.error);
+    revalidatePath(`/product-inspections/${raw.orderId}/report`);
+  }
 
   revalidateOrder(raw.orderId);
   return { ok: true, result };
