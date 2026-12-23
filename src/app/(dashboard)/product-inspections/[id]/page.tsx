@@ -3,10 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BookingStatusActions } from "@/components/booking-status-actions";
+import { OrderCertificateCard } from "@/components/order-certificate-card";
 import { ProductInspectionExecution } from "@/components/product-inspection-execution";
 import { StartInspectionCard } from "@/components/start-inspection-card";
 import { looksLikeUuid } from "@/lib/data/asset-queries";
+import { fetchOrderCertificate } from "@/lib/data/certificate-queries";
 import { fetchProductOrder } from "@/lib/data/product-inspection-queries";
+import { verifyUrl } from "@/lib/certificates/verify-url";
+import { requireAuthenticatedContext } from "@/lib/supabase/auth";
 import { INSPECTION_STAGE_LABELS, ORDER_STATUS_STYLES, type DefectSeverity } from "@/lib/types/product-inspection";
 
 type Props = { params: Promise<{ id: string }> };
@@ -26,7 +30,11 @@ export default async function ProductInspectionPage({ params }: Props) {
   const { id } = await params;
   if (!looksLikeUuid(id)) notFound();
 
-  const { order, notSetUp } = await fetchProductOrder(id.trim());
+  const [{ order, notSetUp }, certRes, { profile }] = await Promise.all([
+    fetchProductOrder(id.trim()),
+    fetchOrderCertificate(id.trim()),
+    requireAuthenticatedContext(),
+  ]);
   if (!order && !notSetUp) notFound();
 
   const defectCounts: Record<DefectSeverity, number> = { Critical: 0, Major: 0, Minor: 0 };
@@ -115,6 +123,15 @@ export default async function ProductInspectionPage({ params }: Props) {
                 ) : null}
               </dl>
             </section>
+
+            <OrderCertificateCard
+              orderId={order.id}
+              isAdmin={profile.isBeenAdmin}
+              finished={finished}
+              notSetUp={certRes.notSetUp}
+              verifyUrl={certRes.certificate ? verifyUrl(certRes.certificate.code) : null}
+              certificate={certRes.certificate}
+            />
 
             {canWork && !started ? <StartInspectionCard orderId={order.id} /> : null}
 

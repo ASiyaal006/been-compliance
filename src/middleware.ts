@@ -13,6 +13,8 @@ const PUBLIC_PREFIXES = [
   "/about",
   "/quote",
   "/privacy",
+  // Public certificate verification (QR codes on issued certificates).
+  "/v",
 ];
 
 function isPublicPath(pathname: string): boolean {
