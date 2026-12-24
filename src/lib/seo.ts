@@ -19,6 +19,10 @@ export const SITEMAP_PATHS = [
   "/services/loler-puwer",
   "/services/puwer-inspection",
   "/services/pat-testing",
+  "/ireland",
+  "/ireland/goods-in-inspection",
+  "/ireland/gpsr-product-checks",
+  "/northern-ireland",
   "/about",
   "/quote",
   "/quote/instant",
@@ -68,7 +72,10 @@ export function organizationJsonLd() {
       postalCode: REGISTERED_OFFICE_LINES[3],
       addressCountry: "GB",
     },
-    areaServed: { "@type": "Country", name: "United Kingdom" },
+    areaServed: [
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Ireland" },
+    ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

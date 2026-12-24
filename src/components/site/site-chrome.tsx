@@ -92,6 +92,7 @@ export function SiteFooter() {
             <li><Link href="/services/uk-goods-in-inspection" className="hover:text-white">UK goods-in checks</Link></li>
             <li><Link href="/services/amazon-fba-inspection" className="hover:text-white">Amazon FBA stock checks</Link></li>
             <li><Link href="/services/pre-shipment-inspection" className="hover:text-white">Pre-shipment inspections</Link></li>
+            <li><Link href="/ireland" className="hover:text-white">Ireland and Northern Ireland</Link></li>
             <li><Link href="/services/product-inspections#services" className="hover:text-white">Factory and production checks</Link></li>
             <li><Link href="/services/loler-puwer" className="hover:text-white">LOLER thorough examinations</Link></li>
             <li><Link href="/services/puwer-inspection" className="hover:text-white">PUWER inspections</Link></li>

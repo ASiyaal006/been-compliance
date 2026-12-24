@@ -15,7 +15,9 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
   const [state, action, pending] = useActionState<QuoteState, FormData>(submitQuote, { status: "idle" });
   const [startedAt] = useState(() => Date.now());
   const isProduct = PRODUCT_SERVICES.includes(service);
-  const isUk = service === "uk-arrival";
+  const isIreland = service === "ireland-arrival";
+  // Goods-in checks where the stock already is (UK or Ireland) ask about the delivery, not the factory.
+  const isUk = service === "uk-arrival" || isIreland;
 
   // Count a Google Ads conversion once the quote request has gone through.
   useEffect(() => {
@@ -105,7 +107,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
           <input
             id="location"
             name="location"
-            placeholder={isUk ? "e.g. 3PL in Northampton, NN4" : isProduct ? "e.g. Ningbo, China" : "e.g. B12 0AA"}
+            placeholder={isIreland ? "e.g. 3PL in Dublin 15, or Belfast" : isUk ? "e.g. 3PL in Northampton, NN4" : isProduct ? "e.g. Ningbo, China" : "e.g. B12 0AA"}
             className={input}
           />
         </div>
