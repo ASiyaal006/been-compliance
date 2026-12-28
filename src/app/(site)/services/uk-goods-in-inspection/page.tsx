@@ -113,6 +113,7 @@ export default function UkGoodsInInspectionPage() {
       faqs={FAQS}
       related={[
         { href: "/services/amazon-fba-inspection", label: "Amazon FBA stock inspections" },
+        { href: "/services/toy-inspection", label: "Toy goods-in inspections" },
         { href: "/services/product-inspections", label: "All product inspection types" },
         { href: "/services/pre-shipment-inspection", label: "Pre-shipment inspections overseas" },
         { href: "/quote/instant?service=uk-arrival", label: "Get an instant goods-in check price" },
