@@ -6,6 +6,7 @@ import { SITEMAP_PATHS } from "@/lib/seo";
 const PRODUCT_PATHS: string[] = [
   "/services/uk-goods-in-inspection",
   "/services/amazon-fba-inspection",
+  "/services/toy-inspection",
   "/services/product-inspections", "/services/pre-shipment-inspection"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

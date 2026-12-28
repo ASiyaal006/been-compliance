@@ -14,6 +14,7 @@ export const SITEMAP_PATHS = [
   "",
   "/services/uk-goods-in-inspection",
   "/services/amazon-fba-inspection",
+  "/services/toy-inspection",
   "/services/product-inspections",
   "/services/pre-shipment-inspection",
   "/services/loler-puwer",
